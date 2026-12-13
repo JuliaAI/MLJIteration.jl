@@ -174,6 +174,12 @@ function IterationControl.update!(
     )
     return (n = n + 1, learning_rates = rates)
 end
+function IterationControl.public_state(::CycleLearningRate, state)
+    n, learning_rates = state
+    m = length(learning_rates)
+    rate_now = learning_rates[mod(n - 1, m) + 1]
+    (; learning_rate=rate_now)
+end
 
 
 # # SAVE CONTROL

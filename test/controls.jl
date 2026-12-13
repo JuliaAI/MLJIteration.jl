@@ -177,11 +177,13 @@ end
     m = MLJIteration.ICModel(machine(model, X, y), :n, 0)
     state = @test_logs (:info, r"learning rate") IC.update!(c, m, 2, 1)
     state = @test_logs IC.update!(c, m, 1, 1)
-    @test public_state(c, state) == (n = 1, learning_rates = [0.5, 1.5])
+    @test public_state(c, state) == (; learning_rate = 0.5)
     @test model.learning_rate == 0.5
     state = IC.update!(c, m, 0, 2, state)
+    @test public_state(c, state) == (; learning_rate = 1.5)
     @test model.learning_rate == 1.5
     state = IC.update!(c, m, 0, 3, state)
+    @test public_state(c, state) == (; learning_rate = 0.5)
     @test model.learning_rate == 0.5
 end
 
